@@ -1,5 +1,7 @@
 # Simulated sale: TOTAL CHAOS Fabrication
 
+**Update:** The [fulfillment and payment continuation](sample-closeout.md) now completes this fictional order as of 2027-02-10. The booking-stage timeline and figures below are retained as history. Current artifacts show two shipments, two paid invoices, USD 4,650 final cost, USD 1,600 job profit and the next follow-up on 2027-02-17. No real transactions occurred.
+
 **SIMULATED — classroom test only.** The company name and original prospect ID 1 come from the existing directory. Every request, specification, date, price, capability assessment, acceptance, PO and sales event below is invented. No company was contacted. No real buyer, supplier approval or machining capability has been verified. This CNC example exercises the earlier automotive prospect system; it does not establish a fit with Saif's aviation-parts supply business.
 
 The workbook and database now contain these sample records, marked `is_simulated=1`. Workbook sample rows are yellow. The Companies and Pipeline rows show a simulated Customer / Trial order; their factual verification flags remain unconfirmed. Original company, qualification and pipeline values are retained in database metadata `SIM-TC-001`. The other 44 companies are unchanged. Original `companies.csv` and `qualification.csv` remain historical snapshots, not synchronized transaction exports.

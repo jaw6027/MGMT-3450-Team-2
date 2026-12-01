@@ -2,6 +2,8 @@
 
 **Training example:** See [sample-sale.md](sample-sale.md) for the simulated RFQ → quote → trial order → follow-up now present in both artifacts. Yellow workbook rows and `is_simulated=1` identify training data. Dashboard real-activity metrics exclude it. The original empty-transaction descriptions below describe the initial system; no real sales activity has been established.
 
+**After booking:** [sample-closeout.md](sample-closeout.md) exercises partial shipment, late delivery, billing, a late payment and final job-cost reconciliation. The shipment ledger now maintains complete-order shipping status/date; first shipment does not mean complete fulfillment. Invoice balances and closeout views distinguish booked value, invoicing, collection and profit. Do not add these measures together. New workbook summary sheets are exported snapshots; the files remain independent copies.
+
 ## Start here
 
 1. Complete `capability-sheet-template.md` and the workbook's Saif capabilities sheet. A partial factual profile is more useful than assumed capabilities.

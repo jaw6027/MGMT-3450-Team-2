@@ -22,6 +22,8 @@ The company information supplied for the marketing work describes Saif Industrie
 
 A [simulated end-to-end sale](customer-management/sample-sale.md) now exercises qualification, a 500-piece RFQ, quote, accepted trial order and scheduled follow-up in both the workbook and database. All fictional activity is labeled and separated from real dashboard metrics. The sample company's displayed Customer / Trial order status applies only to that training scenario; it remains an unverified prospect in reality.
 
+The [simulated fulfillment continuation](customer-management/sample-closeout.md) adds partial shipment, late delivery, two invoices, final payment and cost/profit comparison. The fictional order is delivered and paid as of 2027-02-10; no actual shipments, invoices, payments or customer communications took place.
+
 All 45 businesses are unverified prospects in reality. Earlier rankings are preliminary estimates, not confirmed purchasing demand. Contact names, phones, emails and street addresses are unknown unless later verified and entered. No real CNC outsourcing arrangements, RFQs, quotes, orders, memberships or customer outreach have been established.
 
 Saif's actual machining capabilities and accessible source evidence are needed to qualify prospects. See the [qualification status report](customer-management/qualification-status.md) for the current blockers and evidence standards. Environment access draft settings referenced in that report belong to the cloud setup, not a configuration automatically applied by this repository.

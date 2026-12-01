@@ -2,6 +2,8 @@
 
 **Training exercise added:** [sample-sale.md](sample-sale.md) documents a clearly labeled simulated 500-piece sale for TOTAL CHAOS Fabrication in both the workbook and database. The sample changes its displayed sales lifecycle to Customer / Trial order, with `is_simulated=1`; no real conversion or verification occurred. The historical initial-state descriptions below precede that exercise. Filter out simulated rows when reporting real activity.
 
+**Fulfillment continuation:** [sample-closeout.md](sample-closeout.md) completes the fictional order with 300 + 200 units shipped, a late final delivery, two invoices paid in full (one late), itemized costs and profit comparison. New workbook ledgers and SQLite views track shipment balances, invoice balances and closeout. Saved workbook summaries are snapshots, not automatic synchronization or live formulas.
+
 The database contains 45 unique prospective businesses from the conversation: the original 25 and 20 additional businesses identified as outside California. All records are unverified. Websites and recorded locations were transcribed, not checked online. Suggested contact roles are not verified individuals. Potential CNC work is a sales hypothesis, not evidence of outsourcing demand.
 
 ## Files
