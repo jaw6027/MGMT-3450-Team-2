@@ -1,5 +1,7 @@
 # Saif Industries sales pipeline
 
+**Training example:** See [sample-sale.md](sample-sale.md) for the simulated RFQ → quote → trial order → follow-up now present in both artifacts. Yellow workbook rows and `is_simulated=1` identify training data. Dashboard real-activity metrics exclude it. The original empty-transaction descriptions below describe the initial system; no real sales activity has been established.
+
 ## Start here
 
 1. Complete `capability-sheet-template.md` and the workbook's Saif capabilities sheet. A partial factual profile is more useful than assumed capabilities.
@@ -44,7 +46,7 @@ Quotes are submitted records, not drafts. Use distinct quote references for revi
 
 ## Workbook dashboard
 
-The dashboard counts prospects, qualified buyers, RFQs, quotes, open booked orders and repeat orders; it calculates quote win rate, on-time shipped rate and rejection rate. Empty activity produces zero counts and N/A rates. No results have been invented.
+The dashboard counts prospects, qualified buyers, RFQs, quotes, open booked orders and repeat orders; it calculates quote win rate, on-time shipped rate and rejection rate. Real-activity metrics exclude `is_simulated=1`; separate training metrics show the sample trial order. There are 44 non-demo prospect rows and one original prospect used as a simulated customer; no real customer conversion occurred. Empty real activity produces zero counts and N/A rates.
 
 Excel calculates formulas when opened. A spreadsheet calculation engine was not available to evaluate the saved formulas here. When expanding Quotes or Orders, retain/copy the computed margin and on-time formula columns. Dashboard totals use Excel tables; add new records within those tables. For monthly reviews, filter/source a defined period; the initial dashboard is all-time, not a monthly report.
 
