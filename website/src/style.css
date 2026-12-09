@@ -520,6 +520,32 @@ button svg {
 .trust-family p {
   font-size: 10px;
 }
+.inventory-section {
+  padding-top: 48px;
+  overflow-wrap: anywhere;
+}
+.inventory-section h2 {
+  margin-bottom: 12px;
+}
+.inventory-section p {
+  margin-bottom: 12px;
+  color: var(--muted);
+}
+.inventory-parts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+  gap: 16px;
+  list-style: none;
+  padding: 0;
+  margin: 24px 0;
+}
+.inventory-parts li {
+  border: 1px solid var(--line);
+  padding: 20px;
+}
+.inventory-parts h3 {
+  margin-bottom: 8px;
+}
 .section {
   padding-block: 100px;
 }

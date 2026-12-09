@@ -6,7 +6,7 @@
     <meta name="theme-color" content="#103e32" />
     <meta
       name="description"
-      content="Family-owned since 1999. Saif Industries LLC sources military and aviation surplus parts, with over 200,000 unique parts in inventory and worldwide support."
+      content="Family-owned since 1999. Saif Industries LLC sources military and aviation surplus parts, with over 200,000 unique parts in inventory and worldwide support. Ask about automotive CNC sourcing."
     />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <title>Saif Industries — The right part. A world of possibilities.</title>
@@ -40,7 +40,9 @@
         </button>
         <nav id="main-navigation" aria-label="Main navigation">
           <a href="#capabilities">Our capabilities</a
+          ><a href="#automotive-cnc">Automotive CNC</a
           ><a href="#about">Our story</a><a href="#process">How we work</a
+          ><a href="#marketing-drafts">Marketing drafts</a
           ><a href="#contact">Contact</a>
         </nav>
         <button class="button button-small header-quote" data-quote>
@@ -105,7 +107,7 @@
                 Find my part <span aria-hidden="true">↗</span>
               </button>
             </form>
-            <p class="search-note">
+            <p class="search-note" id="part-search-note">
               Tell us what you need. Our team will confirm availability.
             </p>
           </div>
@@ -134,6 +136,21 @@
             <p>Family-owned.<br />Globally connected.</p>
           </div>
         </div>
+      </section>
+
+      <section
+        class="inventory-section shell"
+        id="inventory-results"
+        aria-labelledby="inventory-title"
+        hidden
+      >
+        <h2 id="inventory-title" tabindex="-1">Inventory results</h2>
+        <p id="inventory-status" role="status"></p>
+        <p id="inventory-updated" hidden></p>
+        <ul id="inventory-parts" class="inventory-parts" hidden></ul>
+        <button class="button button-outline" id="inventory-inquiry" data-quote hidden>
+          Ask about this part <span aria-hidden="true">↗</span>
+        </button>
       </section>
 
       <section
@@ -252,6 +269,52 @@
             >
               Connect with us <span aria-hidden="true">↗</span>
             </button>
+          </article>
+        </div>
+      </section>
+
+      <section
+        class="section shell process-section"
+        id="automotive-cnc"
+        aria-labelledby="automotive-cnc-title"
+      >
+        <div class="section-heading">
+          <div>
+            <h2 id="automotive-cnc-title">Automotive CNC sourcing</h2>
+            <p class="about-lead">
+              Share your machining requirements with Saif Industries. We’ll
+              review your project and let you know whether we can help find a
+              supplier that meets your needs.
+            </p>
+          </div>
+          <button
+            class="button button-outline"
+            data-quote="Automotive CNC sourcing inquiry"
+          >
+            Discuss your CNC project <span aria-hidden="true">↗</span>
+          </button>
+        </div>
+        <div class="process-grid">
+          <article>
+            <h3>Example components</h3>
+            <p>
+              Tell us about the part you need, such as a spacer, sleeve,
+              adapter, mounting block, or housing.
+            </p>
+          </article>
+          <article>
+            <h3>Prototypes and production inquiries</h3>
+            <p>
+              Let us know whether you need a prototype, a trial batch, or
+              recurring orders. Include your target quantity and delivery date.
+            </p>
+          </article>
+          <article>
+            <h3>What to share for review</h3>
+            <p>
+              Include the material, critical tolerances, finish, and inspection
+              requirements. Mention whether you have a drawing or CAD model.
+            </p>
           </article>
         </div>
       </section>
@@ -420,6 +483,115 @@
               a quote. Our team will confirm the information available for the
               individual part before you move forward.
             </p>
+          </details>
+        </div>
+      </section>
+
+      <section
+        class="faq-section shell"
+        id="marketing-drafts"
+        aria-labelledby="marketing-drafts-title"
+      >
+        <div>
+          <h2 id="marketing-drafts-title">Marketing plans &amp; drafts</h2>
+          <p class="about-lead">
+            A proposed launch plan and six unpublished post drafts for
+            LinkedIn and Instagram.
+          </p>
+        </div>
+        <div class="faq-list">
+          <details>
+            <summary>
+              Three-week launch schedule and 90-day plan <span aria-hidden="true">+</span>
+            </summary>
+            <p><strong>Week 1.</strong> Introduce Saif Industries and highlight hard-to-find parts.</p>
+            <p><strong>Week 2.</strong> Explain Saif’s sourcing services and highlight its Bakersfield roots and worldwide support.</p>
+            <p><strong>Week 3.</strong> Show buyers how to request a quote and explain how Saif uses technology to support its team.</p>
+            <p>Post twice per week on each platform. The proposed Pacific Time schedule is Tuesdays and Thursdays at 9 a.m. on LinkedIn and Wednesdays and Fridays at noon on Instagram.</p>
+            <p><strong>First 90 days.</strong> Prepare profiles, post assets, and quote tracking in month one. Publish consistently and track inquiry sources in month two. In month three, focus on topics that generate qualified quote requests.</p>
+            <p><strong>Ongoing content mix.</strong> Start with 40% parts and services, 30% buyer education, 20% sourcing stories, and 10% company updates. Use approved sourcing stories and review inquiries and engagement after six weeks.</p>
+          </details>
+          <details>
+            <summary>
+              Meet Saif Industries <span aria-hidden="true">+</span>
+            </summary>
+            <p>Get to know Saif Industries LLC ✈️</p>
+            <p>Since 1999, our family-owned business has specialized in sourcing and supplying surplus military and aviation parts to U.S. Government agencies, corporations, and customers worldwide.</p>
+            <p>From inventory searches to hard-to-find components, we help customers find the parts they need.</p>
+            <p>Explore our services at <strong>saifindustries.com</strong>.</p>
+            <p>#SaifIndustries #AviationParts #Aerospace #FamilyOwnedBusiness</p>
+          </details>
+          <details>
+            <summary>
+              Looking for a hard-to-find part? <span aria-hidden="true">+</span>
+            </summary>
+            <p>Having trouble locating a military or aviation component?</p>
+            <p>Saif Industries combines an inventory of over <strong>200,000 unique parts</strong> with an extensive supplier network to support your sourcing needs.</p>
+            <p>Send us your:</p>
+            <p>
+              Part number<br />
+              Quantity<br />
+              Required condition<br />
+              Delivery requirements
+            </p>
+            <p>Email: <strong>sales@saifind.com</strong></p>
+            <p>Phone: <strong>661-638-0786</strong></p>
+            <p>Contact us to confirm availability and request a quote.</p>
+            <p>#PartsSourcing #AviationSupply #AerospaceParts #SaifIndustries</p>
+          </details>
+          <details>
+            <summary>
+              More than a parts search <span aria-hidden="true">+</span>
+            </summary>
+            <p>Your parts requirements deserve a coordinated approach.</p>
+            <p>Our services include:</p>
+            <p>
+              Hard-to-find aerospace parts sourcing<br />
+              Inventory management and availability tracking<br />
+              Quality control processes<br />
+              Tailored sourcing and supply solutions<br />
+              Worldwide customer support and logistics
+            </p>
+            <p>Tell us what you're looking for: <strong>sales@saifind.com</strong>.</p>
+            <p>#AerospaceSupplyChain #InventoryManagement #AviationParts #SaifIndustries</p>
+          </details>
+          <details>
+            <summary>
+              Local roots, worldwide reach <span aria-hidden="true">+</span>
+            </summary>
+            <p>From our home in Bakersfield, California, Saif Industries supports military and aviation parts customers around the world.</p>
+            <p>We bring decades of sourcing experience, an extensive inventory, and logistics support to each inquiry.</p>
+            <p>11330 Edison Hwy, Bakersfield, CA 93307</p>
+            <p><strong>saifindustries.com</strong> | <strong>sales@saifind.com</strong></p>
+            <p>Share your requirements and delivery destination when requesting a quote.</p>
+            <p>#BakersfieldBusiness #GlobalSourcing #AviationSupply #SaifIndustries</p>
+          </details>
+          <details>
+            <summary>
+              Help us quote your request <span aria-hidden="true">+</span>
+            </summary>
+            <p>Need a quote? Including these details helps us review your request efficiently:</p>
+            <p>
+              Part number and description<br />
+              Quantity needed<br />
+              Required part condition<br />
+              Documentation requirements<br />
+              Requested delivery date and destination
+            </p>
+            <p>Send your request or parts list to <strong>sales@saifind.com</strong>.</p>
+            <p>Keep this checklist handy for your next inquiry.</p>
+            <p>#RequestAQuote #PartsProcurement #AviationParts #SaifIndustries</p>
+          </details>
+          <details>
+            <summary>
+              Technology supporting service <span aria-hidden="true">+</span>
+            </summary>
+            <p>At Saif Industries, we continue investing in how we work.</p>
+            <p>Our custom-built software includes AI-powered systems that help streamline operations and support faster quote preparation.</p>
+            <p>Combined with our sourcing experience and inventory of over 200,000 unique parts, that technology helps our team respond to customers' evolving needs.</p>
+            <p>Let's discuss your next sourcing request.</p>
+            <p><strong>sales@saifind.com</strong></p>
+            <p>#AerospaceTechnology #PartsSourcing #BusinessInnovation #SaifIndustries</p>
           </details>
         </div>
       </section>

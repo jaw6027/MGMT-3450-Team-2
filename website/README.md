@@ -26,12 +26,36 @@ The production output is in `dist/`, which can be hosted as a static website. Ru
 ## Website features
 
 - Responsive desktop, tablet, and phone layouts with mobile navigation.
-- Aviation hero image, company history, six service cards, a sourcing process, FAQs, and contact details.
-- Part-number/description inquiry that pre-fills a quote dialog.
+- Aviation hero image, company history, six service cards, automotive CNC sourcing, marketing drafts, FAQs, and contact details.
+- Optional live public inventory search by part number or description, with a quote inquiry for unmatched parts.
 - Required-field and email validation, editable inquiry preview, email draft link, and copy-to-clipboard option.
 - Native dialog focus handling, Escape dismissal, labeled forms, skip navigation, visible focus states, and reduced-motion support.
 
-The inquiry flow prepares a `mailto:` draft for **sales@saifind.com**. A visitor must review and send it using an email application, or copy the inquiry into an email service. The website does not send email, store submissions, submit orders, or query live inventory. Availability, condition, pricing, and delivery need confirmation from the sales team. A backend or email provider would be separate integration work.
+The inquiry flow prepares a `mailto:` draft for **sales@saifind.com**. A visitor must review and send it using an email application, or copy the inquiry into an email service. The website does not send email, store submissions, or submit orders. Availability, condition, pricing, and delivery need confirmation from the sales team. A backend or email provider would be separate integration work.
+
+## Live inventory setup
+
+Set `VITE_PUBLIC_INVENTORY_URL` to Saif's public inventory search endpoint when building the site. Use a same-origin path such as `/api/inventory` or an HTTPS endpoint that allows the website's origin through CORS. Leave it unset to keep the email-based part inquiry flow. No production inventory endpoint is configured in this repository.
+
+The website sends a fresh `GET` request with a URL-encoded `q` parameter for every submitted search. The endpoint should query Saif's current inventory, return `Cache-Control: no-store`, and expose only fields approved for public viewing. Keep inventory-system credentials and the synchronization job on the server. A cross-origin endpoint must accept unauthenticated public search requests.
+
+Return JSON in this shape:
+
+```json
+{
+  "updatedAt": "2026-12-08T19:30:00Z",
+  "parts": [
+    {
+      "partNumber": "EXAMPLE-123",
+      "description": "Example part",
+      "availability": "In stock",
+      "condition": "New surplus"
+    }
+  ]
+}
+```
+
+Use the actual source update time for optional `updatedAt`. `partNumber` and `description` are required for each result. `availability` and `condition` are optional display labels. Return up to 20 matches and use an empty `parts` array if there are none. When the source is unavailable, return an HTTP error so visitors see the inquiry option instead of a misleading empty result.
 
 ## Browser checks
 
