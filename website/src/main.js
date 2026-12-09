@@ -85,10 +85,105 @@ document.querySelectorAll("[data-quote]").forEach((button) => {
     openQuote(button.dataset.quote, button),
   );
 });
-document.querySelector("#part-search").addEventListener("submit", (event) => {
+const inventoryEndpoint = import.meta.env.VITE_PUBLIC_INVENTORY_URL?.trim();
+const partSearch = document.querySelector("#part-search");
+const inventoryResults = document.querySelector("#inventory-results");
+const inventoryTitle = document.querySelector("#inventory-title");
+const inventoryStatus = document.querySelector("#inventory-status");
+const inventoryUpdated = document.querySelector("#inventory-updated");
+const inventoryParts = document.querySelector("#inventory-parts");
+const inventoryInquiry = document.querySelector("#inventory-inquiry");
+let activeLookup;
+
+if (inventoryEndpoint) {
+  document.querySelector("#part-search-note").textContent =
+    "Search public inventory by part number or description.";
+}
+
+function makeInventoryResult(part) {
+  const item = document.createElement("li");
+  const number = document.createElement("h3");
+  number.textContent = part.partNumber;
+  const description = document.createElement("p");
+  description.textContent = part.description;
+  const availability = document.createElement("p");
+  availability.textContent =
+    [part.availability, part.condition].filter(Boolean).join(" · ") ||
+    "Contact sales for availability";
+  const quote = document.createElement("button");
+  quote.type = "button";
+  quote.className = "button button-outline";
+  quote.textContent = "Request a quote";
+  quote.setAttribute("aria-label", `Request a quote for ${part.partNumber}`);
+  quote.addEventListener("click", () => openQuote(part.partNumber, quote));
+  item.append(number, description, availability, quote);
+  return item;
+}
+
+partSearch.addEventListener("submit", async (event) => {
   event.preventDefault();
   const query = document.querySelector("#part-query").value.trim();
-  if (query) openQuote(query, document.querySelector("#part-search button"));
+  if (!query) return;
+  if (!inventoryEndpoint) {
+    openQuote(query, partSearch.querySelector("button"));
+    return;
+  }
+
+  activeLookup?.abort();
+  const lookup = new AbortController();
+  activeLookup = lookup;
+  inventoryResults.hidden = false;
+  inventoryParts.hidden = true;
+  inventoryParts.replaceChildren();
+  inventoryUpdated.hidden = true;
+  inventoryInquiry.hidden = true;
+  inventoryStatus.textContent = "Checking inventory…";
+
+  try {
+    const url = new URL(inventoryEndpoint, window.location.href);
+    url.searchParams.set("q", query);
+    const response = await fetch(url, {
+      cache: "no-store",
+      credentials: "omit",
+      headers: { Accept: "application/json" },
+      signal: AbortSignal.any([lookup.signal, AbortSignal.timeout(8000)]),
+    });
+    if (!response.ok) throw new Error("Inventory lookup failed");
+    const data = await response.json();
+    if (lookup.signal.aborted) return;
+    if (!Array.isArray(data.parts)) throw new Error("Invalid inventory response");
+    const parts = data.parts.slice(0, 20);
+    if (!parts.every((part) =>
+      part &&
+      typeof part.partNumber === "string" &&
+      part.partNumber.trim() &&
+      typeof part.description === "string" &&
+      (part.availability == null || typeof part.availability === "string") &&
+      (part.condition == null || typeof part.condition === "string")
+    )) {
+      throw new Error("Invalid inventory records");
+    }
+    inventoryParts.replaceChildren(...parts.map(makeInventoryResult));
+    inventoryParts.hidden = parts.length === 0;
+    inventoryStatus.textContent = parts.length
+      ? "Showing inventory matches. Contact sales to confirm availability."
+      : "No public inventory matches. Ask our team to help source the part.";
+    if (typeof data.updatedAt === "string") {
+      const updated = new Date(data.updatedAt);
+      if (Number.isFinite(updated.getTime())) {
+        inventoryUpdated.textContent = `Inventory updated ${updated.toLocaleString()}`;
+        inventoryUpdated.hidden = false;
+      }
+    }
+  } catch {
+    if (lookup.signal.aborted) return;
+    inventoryStatus.textContent =
+      "Live inventory is temporarily unavailable. Ask our team to check the part.";
+  }
+
+  inventoryInquiry.dataset.quote = query;
+  inventoryInquiry.hidden = false;
+  inventoryTitle.focus();
 });
 document
   .querySelector(".dialog-close")

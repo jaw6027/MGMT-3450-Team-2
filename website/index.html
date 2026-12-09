@@ -107,7 +107,7 @@
                 Find my part <span aria-hidden="true">↗</span>
               </button>
             </form>
-            <p class="search-note">
+            <p class="search-note" id="part-search-note">
               Tell us what you need. Our team will confirm availability.
             </p>
           </div>
@@ -136,6 +136,21 @@
             <p>Family-owned.<br />Globally connected.</p>
           </div>
         </div>
+      </section>
+
+      <section
+        class="inventory-section shell"
+        id="inventory-results"
+        aria-labelledby="inventory-title"
+        hidden
+      >
+        <h2 id="inventory-title" tabindex="-1">Inventory results</h2>
+        <p id="inventory-status" role="status"></p>
+        <p id="inventory-updated" hidden></p>
+        <ul id="inventory-parts" class="inventory-parts" hidden></ul>
+        <button class="button button-outline" id="inventory-inquiry" data-quote hidden>
+          Ask about this part <span aria-hidden="true">↗</span>
+        </button>
       </section>
 
       <section
