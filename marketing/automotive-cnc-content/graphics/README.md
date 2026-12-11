@@ -1,5 +1,13 @@
 # Automotive CNC post graphics
 
+## Revised set
+
+The preview gallery now shows the four `-v2.png` revisions: simpler green-and-cream layouts, ordinary sans-serif typography, fewer decorative effects, short checklist copy, and small outline sketches in place of glossy component renders. The supplied SAIF symbol was used as a reference; generated reproductions may differ from the original. These are still AI-assisted image edits, not human-authored photographs or verified machining examples.
+
+[Revised captions and asset choices](revisions-v2.json) drive the gallery builder. [Exact edit prompts](generation-prompts-v2.json) are saved separately. The original PNGs and original generation prompts remain intact; each gallery card links to its original for comparison. The plain-text captions and post manifest now describe the revised set. The original sixteen written drafts remain available in the parent directory.
+
+## Original set and scope
+
 Four finished, single-image feed adaptations of the written campaign, created December 10, 2026. Open [the preview gallery](index.html) to see each image with its caption and download link. [Plain-text captions and alt text](captions.txt) and a [structured post manifest](posts.json) are included.
 
 | Platform | Draft ID | Image |
@@ -15,7 +23,7 @@ Green, cream, charcoal, metallic component details, and bold type carry forward 
 
 These remain unpublished classroom concepts. Illustrative components do not depict proven SAIF output. Automotive CNC capability and positioning must be confirmed before public use. The RFQ-message call to action requires the checklist and an assigned responder; use the educational checklist in the parent plan. No confidential drawings should be collected through public comments or social messages.
 
-To regenerate the gallery, caption text, and manifest from the source Markdown and existing PNGs:
+To regenerate the current gallery, caption text, and manifest from `revisions-v2.json` and the existing PNGs:
 
 ```powershell
 node marketing/automotive-cnc-content/graphics/build.mjs

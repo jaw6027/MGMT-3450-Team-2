@@ -1,65 +1,57 @@
 LI-01 | LinkedIn
-Better inputs. Better CNC conversations.
-Image: assets/linkedin-01-clearer-requirements.png
+What goes into a useful CNC request?
+Image: assets/linkedin-01-clearer-requirements-v2.png
 
-A part name starts a conversation. A clear requirement moves it forward.
+Preparing a CNC request for an automotive project?
 
-For automotive CNC sourcing, the useful details go beyond “we need a spacer” or “we need an adapter”: material, drawing revision, quantity, critical features, inspection requirements, and the required delivery date.
+Include the current drawing revision, material, quantity, critical features, inspection needs, and required delivery date. If something is still undecided, say so in the request.
 
-This SAIF series explores the questions that help engineering and purchasing prepare for a more useful supplier discussion.
+It gives everyone a clearer starting point for the technical review.
 
-What information is most often missing from the first request you receive?
+#CNCMachining #AutomotiveManufacturing
 
-#AutomotiveManufacturing #CNCMachining #SupplierDevelopment
-
-Alt text: Green and cream SAIF concept graphic with an exploded spacer, sleeve and adapter illustration and a headline encouraging clearer CNC requirements.
+Alt text: SAIF-branded cream and green graphic listing four details for a CNC request, beside simple outline sketches of a sleeve and adapter.
 
 --------------------
 
 LI-02 | LinkedIn
-Before the quote, align the inputs.
-Image: assets/linkedin-02-rfq-checklist.png
+Before you send a CNC RFQ
+Image: assets/linkedin-02-rfq-checklist-v2.png
 
-Before comparing CNC quotes, make sure suppliers are comparing the same request.
+A quick check before sending your next CNC RFQ:
 
-Start with the current drawing and revision. Add the material, quantity, critical tolerances, finish, inspection requirements, delivery date, and destination.
+Is the drawing revision current? Are the material and quantity specified? Have you included inspection requirements and the required date?
 
-A shared starting point makes differences in scope easier to spot. It also gives the technical review somewhere concrete to begin.
+Keep the same details in each supplier request so you can compare the responses against the same scope.
 
-Message “RFQ” for the preparation checklist. Please keep drawings and confidential project details out of public comments.
+#RFQ #AutomotiveSupplyChain
 
-#CNCManufacturing #AutomotiveSupplyChain #RFQ
-
-Alt text: SAIF automotive RFQ checklist showing drawing and revision, material and quantity, and inspection and delivery beside a technical adapter illustration.
+Alt text: Green side panel headed Before you send a CNC RFQ, with four plain checklist questions and a SAIF logo reference.
 
 --------------------
 
 IG-02 | Instagram
-Before you ask: how much?
-Image: assets/instagram-02-rfq-preparation.png
+Getting ready to request a quote?
+Image: assets/instagram-02-rfq-preparation-v2.png
 
-A quote starts with the request behind it.
+Putting together a CNC request? Start with the drawing revision, material, quantity, inspection requirements, and delivery needs.
 
-Gather the drawing revision, material, quantity, critical tolerances, finish, inspection requirements, and delivery needs before the conversation.
+Save this as a reminder before you send it. Keep confidential drawings out of comments and social messages.
 
-Message “RFQ” for the preparation checklist. Keep drawings and confidential details off social media.
+#CNCMachining #RFQ #AutomotiveManufacturing
 
-#RFQ #CNCManufacturing #AutomotiveSupplyChain
-
-Alt text: Portrait SAIF RFQ preparation graphic with a silver sleeve illustration, a large pricing question, and three checklist items on green and cream.
+Alt text: Cream Instagram card with a SAIF logo reference, a short quote-preparation heading, and three numbered reminders in a green panel.
 
 --------------------
 
 IG-04 | Instagram
-Small component. Big requirements.
-Image: assets/instagram-04-small-component.png
+A simple-looking part can still need a detailed brief.
+Image: assets/instagram-04-small-component-v2.png
 
-The shape is only part of the story.
+A spacer or adapter may look straightforward, but the drawing still needs to explain the material, fit, and inspection requirements.
 
-Material, fit, loading, inspection, and application requirements still need review—even when the component looks simple.
+Which details are most often missing from the requests you see?
 
-Which category creates the most sourcing questions for your team: spacers, adapters, or fixture components?
+#AutomotiveEngineering #CNCMachining
 
-#AutomotiveEngineering #CNC #ManufacturingSourcing
-
-Alt text: Illustrative silver spacer, adapter block, and fixture component on green stages under a headline about material, fit, loading and inspection.
+Alt text: Three simple component sketches next to questions about material, fit, and inspection on a cream SAIF-branded card.
