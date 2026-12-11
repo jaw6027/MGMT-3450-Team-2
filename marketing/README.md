@@ -4,7 +4,7 @@ Completed copy and planning materials from the project conversation, consolidate
 
 ## Materials
 
-- [Working marketing results dashboard](results-dashboard/README.md) — editable campaign records, saved results, live totals, filters, charts, and CSV export. Run locally with Node.js.
+- [Automotive CNC marketing and customer dashboards](results-dashboard/README.md) — editable campaign results, live totals, RFQ-focused planning, and a read-only customer pipeline linked to the shared SQLite database. Run locally with Node.js.
 - [Company facts and source text](company-information.md)
 - [Instagram and LinkedIn profile drafts](social-profiles.md)
 - [Six social media posts](social-posts.md)

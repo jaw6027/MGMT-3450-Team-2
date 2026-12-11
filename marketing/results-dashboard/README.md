@@ -1,6 +1,6 @@
-# SAIF marketing results dashboard
+# SAIF automotive CNC marketing and customer dashboards
 
-A working campaign tracker for the class project. Add, edit, and delete reporting records; totals, the date chart, channel comparison, and the filtered table recalculate together. Other tabs connected to the same running server receive live updates. Records persist in a local SQLite database across restarts. No invented campaign performance is seeded.
+An automotive CNC campaign tracker and customer pipeline dashboard for the class project. Add, edit, and delete reporting records; totals, the date chart, channel comparison, and the filtered table recalculate together. Other tabs connected to the same running server receive live updates. Records persist in a local SQLite database across restarts. No invented campaign performance is seeded.
 
 ## Run
 
@@ -28,7 +28,7 @@ CTR = sum(clicks) / sum(impressions) × 100. Cost per inquiry = sum(spend) / sum
 
 Data is saved to `data/results.sqlite` beside the app, excluded from Git. To make a complete restorable backup, stop the server and copy that file. To restore, stop the server and replace the database with the backup. CSV is a portable report, not an automated restore/import feature. Do not commit private marketing results or the database.
 
-This is manual reporting, not an Instagram/LinkedIn account connection or a live ad-buying service. It does not poll the earlier blank campaign CSV templates or the separate customer-management database. It updates when records in this dashboard change. No social accounts, campaigns, or ads are published.
+This is manual reporting, not an Instagram/LinkedIn account connection or a live ad-buying service. Marketing records remain independent of the earlier blank campaign CSV templates and the customer-management data. Marketing totals update when dashboard records change. The Customer pipeline view reads the shared SQLite database as described below. No social accounts, campaigns, or ads are published.
 
 The default server listens only on this computer. Everyone accessing the same server sees the same records; separate checkouts have separate databases. This classroom tool has no login or permissions system. Do not expose it publicly; add authentication and a deployment/backup plan before any shared hosting. Google Fonts is optional styling; system fonts work offline.
 
@@ -39,3 +39,13 @@ node --test test.mjs
 ```
 
 Tests cover weighted totals, missing vs zero values, validation, CSV safety, persisted CRUD, concurrent-edit conflicts, static routes, cross-origin requests, and live change events. Run the existing marketing package validator separately with `node marketing/social-media-campaigns/validate.mjs` from the repository root.
+
+## Automotive CNC workflow and customer view
+
+The marketing view focuses on verified automotive buyers, drawing/RFQ requests, and documented shop capability. It supports automotive buyer segments, campaign objectives, and LinkedIn, Email, Website, Instagram, Trade show, and Other channels. Existing marketing records remain intact; new segment/objective fields are optional. Strategies are proposed class-project activities, not claims that SAIF has verified CNC capabilities or automotive customers. Confirm capabilities before publishing machining claims.
+
+Choose **Customer pipeline** to read `customer-management/saif_customer_management.sqlite` directly, without modifying it. The dashboard refreshes every 15 seconds while that view is visible; **Refresh customers** reads immediately. Database changes appear on the next refresh. Excel edits do not synchronize to SQLite. Company stages and next actions reflect the database fields and are not inferred from order history. Maintain those records through the existing customer-management workflow.
+
+Customer search, stage and real/training scope filters control every customer KPI and directory row. Customer metrics are all-time and independent of marketing date filters. Real activity excludes simulated company/pipeline rows and transactions flagged at any RFQ/opportunity/quote/order ancestor. Training mode shows only flagged training accounts and flagged transactions. The current simulated example is not a real sale. Qualified buyers must have all three buyer/outsourcing/capability-fit gates confirmed. RFQs count received records; quotes exclude withdrawn and superseded revisions; booked orders exclude cancelled orders and include shipped orders. Repeat buyers require recorded repeat orders. Booked value is grouped by currency and is not cash collected or marketing-attributed revenue. Follow-ups count open tasks, with overdue defined as before today in the browser’s local date.
+
+The customer connector opens a fresh read-only transaction for each snapshot. Missing or unreadable source data produces a visible error and preserves any previous results as stale. No customer editing, outreach, advertising, or account creation is performed by this view.

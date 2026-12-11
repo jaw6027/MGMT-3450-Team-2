@@ -1,10 +1,12 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {mkdtempSync,rmSync} from 'node:fs';
+import {mkdtempSync,rmSync,copyFileSync,readFileSync} from 'node:fs';
+import {DatabaseSync} from 'node:sqlite';
+import {customerSnapshot} from './customers.mjs';
 import {tmpdir} from 'node:os';
 import {join} from 'node:path';
 import {createApp} from './server.mjs';
-import {totals,validate,toCSV} from './model.mjs';
+import {totals,validate,toCSV,customerResults} from './model.mjs';
 const fixture={date:'2026-12-10',channel:'Instagram',campaign:'Test only',spend:100,impressions:1000,clicks:20,inquiries:5};
 test('empty and missing results remain unknown; measured zero stays zero',()=>{
   assert.equal(totals([]).spend,null);
@@ -56,4 +58,39 @@ test('changes emit live events for other open dashboards',async()=>{
     const event=await reader.read();assert.match(new TextDecoder().decode(event.value),/data: changed/);
     abort.abort();
   }finally{abort.abort();await close(server);}
+});
+
+test('automotive metadata and expanded marketing channels survive validation and export',()=>{
+  const row=validate({...fixture,channel:'Email',segment:'Motorsport',objective:'Drawing/RFQ requests'});
+  assert.equal(row.segment,'Motorsport');assert.ok(toCSV([row]).includes('Drawing/RFQ requests'));
+  assert.equal(validate(fixture).segment,'');
+});
+
+test('customer filters separate training activity, apply qualification gates and keep currencies separate',()=>{
+  const snapshot={companies:[{company_id:1,company_name:'Real shop',stage:'Prospect',buyer_verified:1,cnc_outsourcing_confirmed:1,capability_fit_confirmed:1},{company_id:2,company_name:'Training shop',is_simulated:1}],rfqs:[],quotes:[],followups:[{company_id:1,status:'Open',due_date:'2026-01-01',is_simulated:0}],orders:[{company_id:1,status:'Booked',currency:'USD',revenue:100,is_simulated:0},{company_id:1,status:'Shipped',order_type:'Repeat',currency:'EUR',revenue:50,is_simulated:0},{company_id:1,status:'Cancelled',currency:'USD',revenue:900,is_simulated:0},{company_id:1,status:'Booked',currency:'USD',revenue:999,is_simulated:1},{company_id:2,status:'Shipped',currency:'USD',revenue:500,is_simulated:1}]};
+  const real=customerResults(snapshot,{today:'2026-12-10'});
+  assert.equal(real.companies.length,1);assert.equal(real.qualified,1);assert.equal(real.overdue,1);assert.equal(real.repeat,1);assert.deepEqual(real.booked,{USD:100,EUR:50});
+  assert.deepEqual(customerResults(snapshot,{search:'no match'}).booked,{});
+  assert.equal(customerResults(snapshot,{scope:'training'}).booked.USD,500);
+  assert.equal(customerResults(snapshot,{stage:'Trial order'}).orders.length,0);
+});
+
+test('customer API reads fresh database changes without altering the shared source',async()=>{
+  const original=new URL('../../customer-management/saif_customer_management.sqlite',import.meta.url);
+  const before=readFileSync(original);const folder=mkdtempSync(join(tmpdir(),'saif-customer-'));const copy=join(folder,'customers.sqlite');copyFileSync(original,copy);
+  const server=createApp({dbPath:':memory:',customerPath:copy});const base=await listen(server);
+  try{
+    const first=await(await fetch(base+'/api/customers')).json();assert.ok(first.companies.length>0);
+    const id=first.companies[0].company_id;
+    const writer=new DatabaseSync(copy);writer.prepare('UPDATE companies SET company_name=? WHERE company_id=?').run('QA automotive account',id);writer.close();
+    const second=await(await fetch(base+'/api/customers')).json();assert.ok(second.companies.some(c=>c.company_name==='QA automotive account'));
+    assert.equal((await fetch(base+'/api/customers',{method:'POST',body:'{}'})).status,404);
+    assert.ok(customerSnapshot(copy).orders.some(o=>o.is_simulated));
+    assert.deepEqual(readFileSync(original),before);
+  }finally{await close(server);rmSync(folder,{recursive:true,force:true});}
+});
+
+test('missing customer database returns an actionable error',async()=>{
+  const server=createApp({dbPath:':memory:',customerPath:join(tmpdir(),'does-not-exist-saif','missing.sqlite')});const base=await listen(server);
+  try{const res=await fetch(base+'/api/customers');assert.equal(res.status,503);assert.match((await res.json()).error,/unavailable/);}finally{await close(server);}
 });
