@@ -1,5 +1,9 @@
 # Saif Industries customer and membership management
 
+**Training exercise added:** [sample-sale.md](sample-sale.md) documents a clearly labeled simulated 500-piece sale for TOTAL CHAOS Fabrication in both the workbook and database. The sample changes its displayed sales lifecycle to Customer / Trial order, with `is_simulated=1`; no real conversion or verification occurred. The historical initial-state descriptions below precede that exercise. Filter out simulated rows when reporting real activity.
+
+**Fulfillment continuation:** [sample-closeout.md](sample-closeout.md) completes the fictional order with 300 + 200 units shipped, a late final delivery, two invoices paid in full (one late), itemized costs and profit comparison. New workbook ledgers and SQLite views track shipment balances, invoice balances and closeout. Saved workbook summaries are snapshots, not automatic synchronization or live formulas.
+
 The database contains 45 unique prospective businesses from the conversation: the original 25 and 20 additional businesses identified as outside California. All records are unverified. Websites and recorded locations were transcribed, not checked online. Suggested contact roles are not verified individuals. Potential CNC work is a sales hypothesis, not evidence of outsourcing demand.
 
 ## Files
@@ -42,4 +46,4 @@ This is a local database and workbook, not a hosted multi-user service. No exter
 
 ## Sales pipeline extension
 
-The workbook now includes Pipeline, Opportunities, RFQs, Quotes, Orders, Quality, Capacity, Setup tasks and Dashboard. The SQLite database has corresponding relational tables and quote/order calculation views. All 45 companies remain at Prospect; transaction tables are empty. See [pipeline-playbook.md](pipeline-playbook.md) for stage gates, metric definitions and operating instructions, [capability-sheet-template.md](capability-sheet-template.md) for the factual capability profile, and [buyer-discovery-and-outreach.md](buyer-discovery-and-outreach.md) for unsent drafts. Complete the 10 Setup tasks with actual evidence before advancing stages.
+The workbook includes Pipeline, Opportunities, RFQs, Quotes, Orders, Quality, Capacity, Setup tasks, Dashboard and Stage history. SQLite has corresponding relational tables, quote/order calculation views and a `sales_funnel_summary` view. One company now has simulated trial-order activity; the other 44 remain at Prospect. No real transactions have been established. See [pipeline-playbook.md](pipeline-playbook.md) for stage gates, metric definitions and operating instructions, [capability-sheet-template.md](capability-sheet-template.md) for the factual capability profile, and [buyer-discovery-and-outreach.md](buyer-discovery-and-outreach.md) for unsent drafts. Complete the 10 Setup tasks with actual evidence before advancing real stages.
