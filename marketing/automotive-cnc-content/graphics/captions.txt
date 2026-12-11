@@ -1,0 +1,57 @@
+LI-01 | LinkedIn
+What goes into a useful CNC request?
+Image: assets/linkedin-01-clearer-requirements-v2.png
+
+Preparing a CNC request for an automotive project?
+
+Include the current drawing revision, material, quantity, critical features, inspection needs, and required delivery date. If something is still undecided, say so in the request.
+
+It gives everyone a clearer starting point for the technical review.
+
+#CNCMachining #AutomotiveManufacturing
+
+Alt text: SAIF-branded cream and green graphic listing four details for a CNC request, beside simple outline sketches of a sleeve and adapter.
+
+--------------------
+
+LI-02 | LinkedIn
+Before you send a CNC RFQ
+Image: assets/linkedin-02-rfq-checklist-v2.png
+
+A quick check before sending your next CNC RFQ:
+
+Is the drawing revision current? Are the material and quantity specified? Have you included inspection requirements and the required date?
+
+Keep the same details in each supplier request so you can compare the responses against the same scope.
+
+#RFQ #AutomotiveSupplyChain
+
+Alt text: Green side panel headed Before you send a CNC RFQ, with four plain checklist questions and a SAIF logo reference.
+
+--------------------
+
+IG-02 | Instagram
+Getting ready to request a quote?
+Image: assets/instagram-02-rfq-preparation-v2.png
+
+Putting together a CNC request? Start with the drawing revision, material, quantity, inspection requirements, and delivery needs.
+
+Save this as a reminder before you send it. Keep confidential drawings out of comments and social messages.
+
+#CNCMachining #RFQ #AutomotiveManufacturing
+
+Alt text: Cream Instagram card with a SAIF logo reference, a short quote-preparation heading, and three numbered reminders in a green panel.
+
+--------------------
+
+IG-04 | Instagram
+A simple-looking part can still need a detailed brief.
+Image: assets/instagram-04-small-component-v2.png
+
+A spacer or adapter may look straightforward, but the drawing still needs to explain the material, fit, and inspection requirements.
+
+Which details are most often missing from the requests you see?
+
+#AutomotiveEngineering #CNCMachining
+
+Alt text: Three simple component sketches next to questions about material, fit, and inspection on a cream SAIF-branded card.

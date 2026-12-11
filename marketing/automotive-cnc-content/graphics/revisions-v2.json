@@ -1,0 +1,38 @@
+[
+  {
+    "id": "LI-01",
+    "platform": "LinkedIn",
+    "title": "What goes into a useful CNC request?",
+    "file": "linkedin-01-clearer-requirements-v2.png",
+    "originalFile": "linkedin-01-clearer-requirements.png",
+    "caption": "Preparing a CNC request for an automotive project?\n\nInclude the current drawing revision, material, quantity, critical features, inspection needs, and required delivery date. If something is still undecided, say so in the request.\n\nIt gives everyone a clearer starting point for the technical review.\n\n#CNCMachining #AutomotiveManufacturing",
+    "alt": "SAIF-branded cream and green graphic listing four details for a CNC request, beside simple outline sketches of a sleeve and adapter."
+  },
+  {
+    "id": "LI-02",
+    "platform": "LinkedIn",
+    "title": "Before you send a CNC RFQ",
+    "file": "linkedin-02-rfq-checklist-v2.png",
+    "originalFile": "linkedin-02-rfq-checklist.png",
+    "caption": "A quick check before sending your next CNC RFQ:\n\nIs the drawing revision current? Are the material and quantity specified? Have you included inspection requirements and the required date?\n\nKeep the same details in each supplier request so you can compare the responses against the same scope.\n\n#RFQ #AutomotiveSupplyChain",
+    "alt": "Green side panel headed Before you send a CNC RFQ, with four plain checklist questions and a SAIF logo reference."
+  },
+  {
+    "id": "IG-02",
+    "platform": "Instagram",
+    "title": "Getting ready to request a quote?",
+    "file": "instagram-02-rfq-preparation-v2.png",
+    "originalFile": "instagram-02-rfq-preparation.png",
+    "caption": "Putting together a CNC request? Start with the drawing revision, material, quantity, inspection requirements, and delivery needs.\n\nSave this as a reminder before you send it. Keep confidential drawings out of comments and social messages.\n\n#CNCMachining #RFQ #AutomotiveManufacturing",
+    "alt": "Cream Instagram card with a SAIF logo reference, a short quote-preparation heading, and three numbered reminders in a green panel."
+  },
+  {
+    "id": "IG-04",
+    "platform": "Instagram",
+    "title": "A simple-looking part can still need a detailed brief.",
+    "file": "instagram-04-small-component-v2.png",
+    "originalFile": "instagram-04-small-component.png",
+    "caption": "A spacer or adapter may look straightforward, but the drawing still needs to explain the material, fit, and inspection requirements.\n\nWhich details are most often missing from the requests you see?\n\n#AutomotiveEngineering #CNCMachining",
+    "alt": "Three simple component sketches next to questions about material, fit, and inspection on a cream SAIF-branded card."
+  }
+]

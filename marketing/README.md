@@ -4,6 +4,8 @@ Completed copy and planning materials from the project conversation, consolidate
 
 ## Materials
 
+- [Automotive CNC LinkedIn and Instagram plans and post drafts](automotive-cnc-content/README.md) — coordinated four-week plan, eight drafts per platform, visuals, captions, and dashboard measurement guidance; class-project concepts pending capability confirmation.
+- [Automotive CNC marketing and customer dashboards](results-dashboard/README.md) — editable campaign results, live totals, RFQ-focused planning, and a read-only customer pipeline linked to the shared SQLite database. Run locally with Node.js.
 - [Company facts and source text](company-information.md)
 - [Instagram and LinkedIn profile drafts](social-profiles.md)
 - [Six social media posts](social-posts.md)

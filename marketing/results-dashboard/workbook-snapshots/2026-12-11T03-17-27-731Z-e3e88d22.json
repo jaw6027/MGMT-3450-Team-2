@@ -1,0 +1,1120 @@
+{
+  "schemaVersion": 1,
+  "id": "2026-12-11T03-17-27-731Z-e3e88d22",
+  "capturedAt": "2026-12-11T03:17:27.731Z",
+  "asOf": "2026-12-11",
+  "source": {
+    "path": "customer-management/saif_customer_management.xlsx",
+    "modifiedAt": "2026-12-11T02:39:23.909Z",
+    "sha256": "e3e88d2285b2a82967af6e49fb4310768139facd6dfdd78ed25026cbe634896d",
+    "workbookFile": "2026-12-11T03-17-27-731Z-e3e88d22.xlsx"
+  },
+  "note": "Frozen saved workbook values. Formula cells without caches remain uncalculated; no Excel recalculation performed. Workbook record summaries are computed at capture, not live. Real and simulated activity remain separate. Scenario dates may be fictional future dates.",
+  "summaries": {
+    "real": {
+      "accounts": 44,
+      "qualified": 0,
+      "rfqs": 0,
+      "quotes": 0,
+      "orders": 0,
+      "booked": {},
+      "repeat": 0,
+      "overdue": 0
+    },
+    "training": {
+      "accounts": 1,
+      "qualified": 0,
+      "rfqs": 1,
+      "quotes": 1,
+      "orders": 1,
+      "booked": {
+        "USD": 6250
+      },
+      "repeat": 0,
+      "overdue": 0
+    }
+  },
+  "sheets": [
+    {
+      "name": "Dashboard",
+      "rows": [
+        [
+          {
+            "cell": "A1",
+            "value": "Metric",
+            "formula": null,
+            "status": "saved"
+          },
+          {
+            "cell": "B1",
+            "value": "Value",
+            "formula": null,
+            "status": "saved"
+          },
+          {
+            "cell": "C1",
+            "value": "Definition / limits",
+            "formula": null,
+            "status": "saved"
+          }
+        ],
+        [
+          {
+            "cell": "A2",
+            "value": "Prospects",
+            "formula": null,
+            "status": "saved"
+          },
+          {
+            "cell": "B2",
+            "value": null,
+            "formula": "=COUNTIFS(CompaniesTable[lifecycle_status],\"Prospect\",CompaniesTable[is_simulated],0)",
+            "status": "uncalculated"
+          },
+          {
+            "cell": "C2",
+            "value": "44 non-demo prospect rows; 1 existing real prospect is used as a simulated customer. Its original real status is preserved in metadata; no real conversion occurred.",
+            "formula": null,
+            "status": "saved"
+          }
+        ],
+        [
+          {
+            "cell": "A3",
+            "value": "Qualified buyers",
+            "formula": null,
+            "status": "saved"
+          },
+          {
+            "cell": "B3",
+            "value": null,
+            "formula": "=COUNTIFS(SalesPipelineTable[buyer_verified],1,SalesPipelineTable[cnc_outsourcing_confirmed],1,SalesPipelineTable[capability_fit_confirmed],1,SalesPipelineTable[is_simulated],0)",
+            "status": "uncalculated"
+          },
+          {
+            "cell": "C3",
+            "value": "All three evidence gates must be confirmed. Excludes simulated rows.",
+            "formula": null,
+            "status": "saved"
+          }
+        ],
+        [
+          {
+            "cell": "A4",
+            "value": "RFQs received",
+            "formula": null,
+            "status": "saved"
+          },
+          {
+            "cell": "B4",
+            "value": null,
+            "formula": "=COUNTIFS(RfqsSalesTable[rfq_id],\">0\",RfqsSalesTable[is_simulated],0)",
+            "status": "uncalculated"
+          },
+          {
+            "cell": "C4",
+            "value": "Count only actual RFQs. Excludes simulated rows.",
+            "formula": null,
+            "status": "saved"
+          }
+        ],
+        [
+          {
+            "cell": "A5",
+            "value": "Quotes recorded",
+            "formula": null,
+            "status": "saved"
+          },
+          {
+            "cell": "B5",
+            "value": null,
+            "formula": "=COUNTIFS(QuotesSalesTable[quote_id],\">0\",QuotesSalesTable[is_simulated],0)",
+            "status": "uncalculated"
+          },
+          {
+            "cell": "C5",
+            "value": "Exclude drafts; submitted quote records. Excludes simulated rows.",
+            "formula": null,
+            "status": "saved"
+          }
+        ],
+        [
+          {
+            "cell": "A6",
+            "value": "Quote win rate",
+            "formula": null,
+            "status": "saved"
+          },
+          {
+            "cell": "B6",
+            "value": null,
+            "formula": "=IF(COUNTIFS(QuotesSalesTable[status],\"Won\",QuotesSalesTable[is_simulated],0)+COUNTIFS(QuotesSalesTable[status],\"Lost\",QuotesSalesTable[is_simulated],0)=0,\"N/A\",COUNTIFS(QuotesSalesTable[status],\"Won\",QuotesSalesTable[is_simulated],0)/(COUNTIFS(QuotesSalesTable[status],\"Won\",QuotesSalesTable[is_simulated],0)+COUNTIFS(QuotesSalesTable[status],\"Lost\",QuotesSalesTable[is_simulated],0)))",
+            "status": "uncalculated"
+          },
+          {
+            "cell": "C6",
+            "value": "Won / (Won + Lost); pending, expired and superseded versions excluded. Select a reporting period before comparing months. Excludes simulated rows.",
+            "formula": null,
+            "status": "saved"
+          }
+        ],
+        [
+          {
+            "cell": "A7",
+            "value": "Open booked orders",
+            "formula": null,
+            "status": "saved"
+          },
+          {
+            "cell": "B7",
+            "value": null,
+            "formula": "=COUNTIFS(OrdersSalesTable[status],\"Booked\",OrdersSalesTable[is_simulated],0)+COUNTIFS(OrdersSalesTable[status],\"In production\",OrdersSalesTable[is_simulated],0)",
+            "status": "uncalculated"
+          },
+          {
+            "cell": "C7",
+            "value": "Actual orders awaiting shipment; no speculative opportunities. Excludes simulated rows.",
+            "formula": null,
+            "status": "saved"
+          }
+        ],
+        [
+          {
+            "cell": "A8",
+            "value": "Shipped on-time rate",
+            "formula": null,
+            "status": "saved"
+          },
+          {
+            "cell": "B8",
+            "value": null,
+            "formula": "=IF(COUNTIFS(OrdersSalesTable[status],\"Shipped\",OrdersSalesTable[actual_ship_date],\"<>\",OrdersSalesTable[is_simulated],0)=0,\"N/A\",AVERAGEIFS(OrdersSalesTable[shipped_on_time],OrdersSalesTable[status],\"Shipped\",OrdersSalesTable[actual_ship_date],\"<>\",OrdersSalesTable[is_simulated],0))",
+            "status": "uncalculated"
+          },
+          {
+            "cell": "C8",
+            "value": "Shipped orders with actual dates only. Review overdue unshipped orders separately. Excludes simulated rows.",
+            "formula": null,
+            "status": "saved"
+          }
+        ],
+        [
+          {
+            "cell": "A9",
+            "value": "Inspected units",
+            "formula": null,
+            "status": "saved"
+          },
+          {
+            "cell": "B9",
+            "value": null,
+            "formula": "=SUMIFS(QualityresultsSalesTable[units_inspected],QualityresultsSalesTable[is_simulated],0)",
+            "status": "uncalculated"
+          },
+          {
+            "cell": "C9",
+            "value": "Use one consolidated final inspection record per order to avoid double counting. Excludes simulated rows.",
+            "formula": null,
+            "status": "saved"
+          }
+        ],
+        [
+          {
+            "cell": "A10",
+            "value": "Rejected unit rate",
+            "formula": null,
+            "status": "saved"
+          },
+          {
+            "cell": "B10",
+            "value": null,
+            "formula": "=IF(SUMIFS(QualityresultsSalesTable[units_inspected],QualityresultsSalesTable[is_simulated],0)=0,\"N/A\",SUMIFS(QualityresultsSalesTable[units_rejected],QualityresultsSalesTable[is_simulated],0)/SUMIFS(QualityresultsSalesTable[units_inspected],QualityresultsSalesTable[is_simulated],0))",
+            "status": "uncalculated"
+          },
+          {
+            "cell": "C10",
+            "value": "Rejected / inspected; rework is tracked separately. Excludes simulated rows.",
+            "formula": null,
+            "status": "saved"
+          }
+        ],
+        [
+          {
+            "cell": "A11",
+            "value": "Repeat orders",
+            "formula": null,
+            "status": "saved"
+          },
+          {
+            "cell": "B11",
+            "value": null,
+            "formula": "=COUNTIFS(OrdersSalesTable[order_type],\"Repeat\",OrdersSalesTable[status],\"<>Cancelled\",OrdersSalesTable[is_simulated],0)",
+            "status": "uncalculated"
+          },
+          {
+            "cell": "C11",
+            "value": "Non-cancelled repeat orders; not the same as trial-to-repeat conversion. Excludes simulated rows.",
+            "formula": null,
+            "status": "saved"
+          }
+        ],
+        [
+          {
+            "cell": "A12",
+            "value": "Status",
+            "formula": null,
+            "status": "saved"
+          },
+          {
+            "cell": "B12",
+            "value": "Training sale present; no real sales recorded",
+            "formula": null,
+            "status": "saved"
+          },
+          {
+            "cell": "C12",
+            "value": "SIMULATED — training only; no real customer activity or verified manufacturing capability.",
+            "formula": null,
+            "status": "saved"
+          }
+        ],
+        [
+          {
+            "cell": "A13",
+            "value": "SIMULATED trial orders",
+            "formula": null,
+            "status": "saved"
+          },
+          {
+            "cell": "B13",
+            "value": null,
+            "formula": "=COUNTIFS(OrdersSalesTable[is_simulated],1,OrdersSalesTable[status],\"Booked\")",
+            "status": "uncalculated"
+          },
+          {
+            "cell": "C13",
+            "value": "Open booked training orders; expected 0 after final shipment.",
+            "formula": null,
+            "status": "saved"
+          }
+        ],
+        [
+          {
+            "cell": "A14",
+            "value": "SIMULATED booked order value (USD)",
+            "formula": null,
+            "status": "saved"
+          },
+          {
+            "cell": "B14",
+            "value": null,
+            "formula": "=SUMIFS(OrdersSalesTable[revenue],OrdersSalesTable[is_simulated],1,OrdersSalesTable[currency],\"USD\",OrdersSalesTable[status],\"<>Cancelled\")",
+            "status": "uncalculated"
+          },
+          {
+            "cell": "C14",
+            "value": "Training only: USD 6250; not recognized revenue.",
+            "formula": null,
+            "status": "saved"
+          }
+        ],
+        [
+          {
+            "cell": "A15",
+            "value": "SIMULATED next follow-up",
+            "formula": null,
+            "status": "saved"
+          },
+          {
+            "cell": "B15",
+            "value": "2027-02-17",
+            "formula": null,
+            "status": "saved"
+          },
+          {
+            "cell": "C15",
+            "value": "Open satisfaction / reorder review; no repeat order assumed.",
+            "formula": null,
+            "status": "saved"
+          }
+        ],
+        [
+          {
+            "cell": "A16",
+            "value": "SIMULATED conversion",
+            "formula": null,
+            "status": "saved"
+          },
+          {
+            "cell": "B16",
+            "value": "Trial booked",
+            "formula": null,
+            "status": "saved"
+          },
+          {
+            "cell": "C16",
+            "value": "Trial delivered and paid in scenario; no repeat conversion.",
+            "formula": null,
+            "status": "saved"
+          }
+        ],
+        [
+          {
+            "cell": "A17",
+            "value": "SIMULATED closeout as of",
+            "formula": null,
+            "status": "saved"
+          },
+          {
+            "cell": "B17",
+            "value": "2027-02-10",
+            "formula": null,
+            "status": "saved"
+          },
+          {
+            "cell": "C17",
+            "value": "Fictional snapshot; not real activity or today.",
+            "formula": null,
+            "status": "saved"
+          }
+        ],
+        [
+          {
+            "cell": "A18",
+            "value": "SIMULATED shipped / delivered units",
+            "formula": null,
+            "status": "saved"
+          },
+          {
+            "cell": "B18",
+            "value": 500,
+            "formula": null,
+            "status": "saved"
+          },
+          {
+            "cell": "C18",
+            "value": "300 + 200; final shipment Jan 7, delivery Jan 11.",
+            "formula": null,
+            "status": "saved"
+          }
+        ],
+        [
+          {
+            "cell": "A19",
+            "value": "SIMULATED invoiced USD",
+            "formula": null,
+            "status": "saved"
+          },
+          {
+            "cell": "B19",
+            "value": 6250,
+            "formula": null,
+            "status": "saved"
+          },
+          {
+            "cell": "C19",
+            "value": "Two invoices; tax and billed freight assumed zero.",
+            "formula": null,
+            "status": "saved"
+          }
+        ],
+        [
+          {
+            "cell": "A20",
+            "value": "SIMULATED collected USD",
+            "formula": null,
+            "status": "saved"
+          },
+          {
+            "cell": "B20",
+            "value": 6250,
+            "formula": null,
+            "status": "saved"
+          },
+          {
+            "cell": "C20",
+            "value": "Two payments; final invoice four calendar days late.",
+            "formula": null,
+            "status": "saved"
+          }
+        ],
+        [
+          {
+            "cell": "A21",
+            "value": "SIMULATED outstanding USD",
+            "formula": null,
+            "status": "saved"
+          },
+          {
+            "cell": "B21",
+            "value": 0,
+            "formula": null,
+            "status": "saved"
+          },
+          {
+            "cell": "C21",
+            "value": "As of fictional 2027-02-10.",
+            "formula": null,
+            "status": "saved"
+          }
+        ],
+        [
+          {
+            "cell": "A22",
+            "value": "SIMULATED estimated / actual cost USD",
+            "formula": null,
+            "status": "saved"
+          },
+          {
+            "cell": "B22",
+            "value": "4250 / 4650",
+            "formula": null,
+            "status": "saved"
+          },
+          {
+            "cell": "C22",
+            "value": "Actual cost is fictional; includes absorbed freight.",
+            "formula": null,
+            "status": "saved"
+          }
+        ],
+        [
+          {
+            "cell": "A23",
+            "value": "SIMULATED estimated / actual profit USD",
+            "formula": null,
+            "status": "saved"
+          },
+          {
+            "cell": "B23",
+            "value": "2000 / 1600",
+            "formula": null,
+            "status": "saved"
+          },
+          {
+            "cell": "C23",
+            "value": "USD 400 unfavorable; estimated vs actual margin 32% vs 25.6%.",
+            "formula": null,
+            "status": "saved"
+          }
+        ],
+        [
+          {
+            "cell": "A24",
+            "value": "SIMULATED on-time ship / delivery",
+            "formula": null,
+            "status": "saved"
+          },
+          {
+            "cell": "B24",
+            "value": "No / No",
+            "formula": null,
+            "status": "saved"
+          },
+          {
+            "cell": "C24",
+            "value": "Original promises retained; do not treat first partial shipment as complete.",
+            "formula": null,
+            "status": "saved"
+          }
+        ]
+      ]
+    },
+    {
+      "name": "Invoice balances",
+      "rows": [
+        [
+          {
+            "cell": "A1",
+            "value": "invoice_id",
+            "formula": null,
+            "status": "saved"
+          },
+          {
+            "cell": "B1",
+            "value": "shipment_id",
+            "formula": null,
+            "status": "saved"
+          },
+          {
+            "cell": "C1",
+            "value": "invoice_reference",
+            "formula": null,
+            "status": "saved"
+          },
+          {
+            "cell": "D1",
+            "value": "issued_on",
+            "formula": null,
+            "status": "saved"
+          },
+          {
+            "cell": "E1",
+            "value": "due_on",
+            "formula": null,
+            "status": "saved"
+          },
+          {
+            "cell": "F1",
+            "value": "currency",
+            "formula": null,
+            "status": "saved"
+          },
+          {
+            "cell": "G1",
+            "value": "amount_cents",
+            "formula": null,
+            "status": "saved"
+          },
+          {
+            "cell": "H1",
+            "value": "notes",
+            "formula": null,
+            "status": "saved"
+          },
+          {
+            "cell": "I1",
+            "value": "is_simulated",
+            "formula": null,
+            "status": "saved"
+          },
+          {
+            "cell": "J1",
+            "value": "order_id",
+            "formula": null,
+            "status": "saved"
+          },
+          {
+            "cell": "K1",
+            "value": "paid_cents",
+            "formula": null,
+            "status": "saved"
+          },
+          {
+            "cell": "L1",
+            "value": "balance_cents",
+            "formula": null,
+            "status": "saved"
+          },
+          {
+            "cell": "M1",
+            "value": "paid_on",
+            "formula": null,
+            "status": "saved"
+          },
+          {
+            "cell": "N1",
+            "value": "days_late",
+            "formula": null,
+            "status": "saved"
+          }
+        ],
+        [
+          {
+            "cell": "A2",
+            "value": 1,
+            "formula": null,
+            "status": "saved"
+          },
+          {
+            "cell": "B2",
+            "value": 1,
+            "formula": null,
+            "status": "saved"
+          },
+          {
+            "cell": "C2",
+            "value": "SIM-INV-001",
+            "formula": null,
+            "status": "saved"
+          },
+          {
+            "cell": "D2",
+            "value": "2027-01-04",
+            "formula": null,
+            "status": "saved"
+          },
+          {
+            "cell": "E2",
+            "value": "2027-02-03",
+            "formula": null,
+            "status": "saved"
+          },
+          {
+            "cell": "F2",
+            "value": "USD",
+            "formula": null,
+            "status": "saved"
+          },
+          {
+            "cell": "G2",
+            "value": 375000,
+            "formula": null,
+            "status": "saved"
+          },
+          {
+            "cell": "H2",
+            "value": "SIMULATED — training only; no real customer activity or verified manufacturing capability. 300 × $12.50. Net 30. Sample assumes tax $0 and no freight billed; not a real tax determination.",
+            "formula": null,
+            "status": "saved"
+          },
+          {
+            "cell": "I2",
+            "value": 1,
+            "formula": null,
+            "status": "saved"
+          },
+          {
+            "cell": "J2",
+            "value": 1,
+            "formula": null,
+            "status": "saved"
+          },
+          {
+            "cell": "K2",
+            "value": 375000,
+            "formula": null,
+            "status": "saved"
+          },
+          {
+            "cell": "L2",
+            "value": 0,
+            "formula": null,
+            "status": "saved"
+          },
+          {
+            "cell": "M2",
+            "value": "2027-02-03",
+            "formula": null,
+            "status": "saved"
+          },
+          {
+            "cell": "N2",
+            "value": 0,
+            "formula": null,
+            "status": "saved"
+          }
+        ],
+        [
+          {
+            "cell": "A3",
+            "value": 2,
+            "formula": null,
+            "status": "saved"
+          },
+          {
+            "cell": "B3",
+            "value": 2,
+            "formula": null,
+            "status": "saved"
+          },
+          {
+            "cell": "C3",
+            "value": "SIM-INV-002",
+            "formula": null,
+            "status": "saved"
+          },
+          {
+            "cell": "D3",
+            "value": "2027-01-07",
+            "formula": null,
+            "status": "saved"
+          },
+          {
+            "cell": "E3",
+            "value": "2027-02-06",
+            "formula": null,
+            "status": "saved"
+          },
+          {
+            "cell": "F3",
+            "value": "USD",
+            "formula": null,
+            "status": "saved"
+          },
+          {
+            "cell": "G3",
+            "value": 250000,
+            "formula": null,
+            "status": "saved"
+          },
+          {
+            "cell": "H3",
+            "value": "SIMULATED — training only; no real customer activity or verified manufacturing capability. 200 × $12.50. Net 30 calendar days, no weekend extension. Tax/freight billed $0 for training.",
+            "formula": null,
+            "status": "saved"
+          },
+          {
+            "cell": "I3",
+            "value": 1,
+            "formula": null,
+            "status": "saved"
+          },
+          {
+            "cell": "J3",
+            "value": 1,
+            "formula": null,
+            "status": "saved"
+          },
+          {
+            "cell": "K3",
+            "value": 250000,
+            "formula": null,
+            "status": "saved"
+          },
+          {
+            "cell": "L3",
+            "value": 0,
+            "formula": null,
+            "status": "saved"
+          },
+          {
+            "cell": "M3",
+            "value": "2027-02-10",
+            "formula": null,
+            "status": "saved"
+          },
+          {
+            "cell": "N3",
+            "value": 4,
+            "formula": null,
+            "status": "saved"
+          }
+        ]
+      ]
+    },
+    {
+      "name": "Order closeout",
+      "rows": [
+        [
+          {
+            "cell": "A1",
+            "value": "order_id",
+            "formula": null,
+            "status": "saved"
+          },
+          {
+            "cell": "B1",
+            "value": "order_reference",
+            "formula": null,
+            "status": "saved"
+          },
+          {
+            "cell": "C1",
+            "value": "is_simulated",
+            "formula": null,
+            "status": "saved"
+          },
+          {
+            "cell": "D1",
+            "value": "currency",
+            "formula": null,
+            "status": "saved"
+          },
+          {
+            "cell": "E1",
+            "value": "ordered_quantity",
+            "formula": null,
+            "status": "saved"
+          },
+          {
+            "cell": "F1",
+            "value": "order_value",
+            "formula": null,
+            "status": "saved"
+          },
+          {
+            "cell": "G1",
+            "value": "estimated_cost",
+            "formula": null,
+            "status": "saved"
+          },
+          {
+            "cell": "H1",
+            "value": "actual_cost",
+            "formula": null,
+            "status": "saved"
+          },
+          {
+            "cell": "I1",
+            "value": "shipped_quantity",
+            "formula": null,
+            "status": "saved"
+          },
+          {
+            "cell": "J1",
+            "value": "delivered_quantity",
+            "formula": null,
+            "status": "saved"
+          },
+          {
+            "cell": "K1",
+            "value": "final_ship_date",
+            "formula": null,
+            "status": "saved"
+          },
+          {
+            "cell": "L1",
+            "value": "latest_delivery_date",
+            "formula": null,
+            "status": "saved"
+          },
+          {
+            "cell": "M1",
+            "value": "promised_ship_date",
+            "formula": null,
+            "status": "saved"
+          },
+          {
+            "cell": "N1",
+            "value": "required_arrival",
+            "formula": null,
+            "status": "saved"
+          },
+          {
+            "cell": "O1",
+            "value": "invoiced",
+            "formula": null,
+            "status": "saved"
+          },
+          {
+            "cell": "P1",
+            "value": "collected",
+            "formula": null,
+            "status": "saved"
+          },
+          {
+            "cell": "Q1",
+            "value": "outstanding",
+            "formula": null,
+            "status": "saved"
+          },
+          {
+            "cell": "R1",
+            "value": "remaining_to_ship",
+            "formula": null,
+            "status": "saved"
+          },
+          {
+            "cell": "S1",
+            "value": "remaining_to_deliver",
+            "formula": null,
+            "status": "saved"
+          },
+          {
+            "cell": "T1",
+            "value": "estimated_profit",
+            "formula": null,
+            "status": "saved"
+          },
+          {
+            "cell": "U1",
+            "value": "actual_profit",
+            "formula": null,
+            "status": "saved"
+          },
+          {
+            "cell": "V1",
+            "value": "actual_margin",
+            "formula": null,
+            "status": "saved"
+          },
+          {
+            "cell": "W1",
+            "value": "cost_overrun",
+            "formula": null,
+            "status": "saved"
+          },
+          {
+            "cell": "X1",
+            "value": "shipped_on_time",
+            "formula": null,
+            "status": "saved"
+          },
+          {
+            "cell": "Y1",
+            "value": "delivered_on_time",
+            "formula": null,
+            "status": "saved"
+          },
+          {
+            "cell": "Z1",
+            "value": "fulfillment_status",
+            "formula": null,
+            "status": "saved"
+          },
+          {
+            "cell": "AA1",
+            "value": "payment_status",
+            "formula": null,
+            "status": "saved"
+          }
+        ],
+        [
+          {
+            "cell": "A2",
+            "value": 1,
+            "formula": null,
+            "status": "saved"
+          },
+          {
+            "cell": "B2",
+            "value": "SIM-SO-001",
+            "formula": null,
+            "status": "saved"
+          },
+          {
+            "cell": "C2",
+            "value": 1,
+            "formula": null,
+            "status": "saved"
+          },
+          {
+            "cell": "D2",
+            "value": "USD",
+            "formula": null,
+            "status": "saved"
+          },
+          {
+            "cell": "E2",
+            "value": 500,
+            "formula": null,
+            "status": "saved"
+          },
+          {
+            "cell": "F2",
+            "value": 6250,
+            "formula": null,
+            "status": "saved"
+          },
+          {
+            "cell": "G2",
+            "value": 4250,
+            "formula": null,
+            "status": "saved"
+          },
+          {
+            "cell": "H2",
+            "value": 4650,
+            "formula": null,
+            "status": "saved"
+          },
+          {
+            "cell": "I2",
+            "value": 500,
+            "formula": null,
+            "status": "saved"
+          },
+          {
+            "cell": "J2",
+            "value": 500,
+            "formula": null,
+            "status": "saved"
+          },
+          {
+            "cell": "K2",
+            "value": "2027-01-07",
+            "formula": null,
+            "status": "saved"
+          },
+          {
+            "cell": "L2",
+            "value": "2027-01-11",
+            "formula": null,
+            "status": "saved"
+          },
+          {
+            "cell": "M2",
+            "value": "2027-01-05",
+            "formula": null,
+            "status": "saved"
+          },
+          {
+            "cell": "N2",
+            "value": "2027-01-08",
+            "formula": null,
+            "status": "saved"
+          },
+          {
+            "cell": "O2",
+            "value": 6250,
+            "formula": null,
+            "status": "saved"
+          },
+          {
+            "cell": "P2",
+            "value": 6250,
+            "formula": null,
+            "status": "saved"
+          },
+          {
+            "cell": "Q2",
+            "value": 0,
+            "formula": null,
+            "status": "saved"
+          },
+          {
+            "cell": "R2",
+            "value": 0,
+            "formula": null,
+            "status": "saved"
+          },
+          {
+            "cell": "S2",
+            "value": 0,
+            "formula": null,
+            "status": "saved"
+          },
+          {
+            "cell": "T2",
+            "value": 2000,
+            "formula": null,
+            "status": "saved"
+          },
+          {
+            "cell": "U2",
+            "value": 1600,
+            "formula": null,
+            "status": "saved"
+          },
+          {
+            "cell": "V2",
+            "value": 0.256,
+            "formula": null,
+            "status": "saved"
+          },
+          {
+            "cell": "W2",
+            "value": 400,
+            "formula": null,
+            "status": "saved"
+          },
+          {
+            "cell": "X2",
+            "value": 0,
+            "formula": null,
+            "status": "saved"
+          },
+          {
+            "cell": "Y2",
+            "value": 0,
+            "formula": null,
+            "status": "saved"
+          },
+          {
+            "cell": "Z2",
+            "value": "Delivered",
+            "formula": null,
+            "status": "saved"
+          },
+          {
+            "cell": "AA2",
+            "value": "Paid",
+            "formula": null,
+            "status": "saved"
+          }
+        ]
+      ]
+    }
+  ]
+}
