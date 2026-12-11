@@ -1,0 +1,65 @@
+LI-01 | LinkedIn
+Better inputs. Better CNC conversations.
+Image: assets/linkedin-01-clearer-requirements.png
+
+A part name starts a conversation. A clear requirement moves it forward.
+
+For automotive CNC sourcing, the useful details go beyond “we need a spacer” or “we need an adapter”: material, drawing revision, quantity, critical features, inspection requirements, and the required delivery date.
+
+This SAIF series explores the questions that help engineering and purchasing prepare for a more useful supplier discussion.
+
+What information is most often missing from the first request you receive?
+
+#AutomotiveManufacturing #CNCMachining #SupplierDevelopment
+
+Alt text: Green and cream SAIF concept graphic with an exploded spacer, sleeve and adapter illustration and a headline encouraging clearer CNC requirements.
+
+--------------------
+
+LI-02 | LinkedIn
+Before the quote, align the inputs.
+Image: assets/linkedin-02-rfq-checklist.png
+
+Before comparing CNC quotes, make sure suppliers are comparing the same request.
+
+Start with the current drawing and revision. Add the material, quantity, critical tolerances, finish, inspection requirements, delivery date, and destination.
+
+A shared starting point makes differences in scope easier to spot. It also gives the technical review somewhere concrete to begin.
+
+Message “RFQ” for the preparation checklist. Please keep drawings and confidential project details out of public comments.
+
+#CNCManufacturing #AutomotiveSupplyChain #RFQ
+
+Alt text: SAIF automotive RFQ checklist showing drawing and revision, material and quantity, and inspection and delivery beside a technical adapter illustration.
+
+--------------------
+
+IG-02 | Instagram
+Before you ask: how much?
+Image: assets/instagram-02-rfq-preparation.png
+
+A quote starts with the request behind it.
+
+Gather the drawing revision, material, quantity, critical tolerances, finish, inspection requirements, and delivery needs before the conversation.
+
+Message “RFQ” for the preparation checklist. Keep drawings and confidential details off social media.
+
+#RFQ #CNCManufacturing #AutomotiveSupplyChain
+
+Alt text: Portrait SAIF RFQ preparation graphic with a silver sleeve illustration, a large pricing question, and three checklist items on green and cream.
+
+--------------------
+
+IG-04 | Instagram
+Small component. Big requirements.
+Image: assets/instagram-04-small-component.png
+
+The shape is only part of the story.
+
+Material, fit, loading, inspection, and application requirements still need review—even when the component looks simple.
+
+Which category creates the most sourcing questions for your team: spacers, adapters, or fixture components?
+
+#AutomotiveEngineering #CNC #ManufacturingSourcing
+
+Alt text: Illustrative silver spacer, adapter block, and fixture component on green stages under a headline about material, fit, loading and inspection.

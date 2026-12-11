@@ -10,6 +10,7 @@ This is a proposed market-development campaign, not evidence that SAIF currently
 
 ## Written plans and drafts
 
+- [Finished post graphics and caption gallery](graphics/index.html) — two LinkedIn graphics and two Instagram graphics adapted from the drafts below; [asset and generation notes](graphics/README.md).
 - [LinkedIn plan and eight post drafts](linkedin-plan-and-posts.md)
 - [Instagram plan and eight post drafts](instagram-plan-and-posts.md)
 
