@@ -1,16 +1,17 @@
 import {customerResults} from './model.mjs';
 const $=id=>document.getElementById(id);
 const escape=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-let snapshot=null,view='marketing',loading=false;
+let snapshot=null,view='marketing',loading=false,lastError='';
 function switchView(next){
   view=next;
-  $('marketingView').hidden=view!=='marketing';$('customerView').hidden=view!=='customers';
-  for(const [id,active]of [['marketingTab',view==='marketing'],['customersTab',view==='customers']]){
+  $('marketingView').hidden=view!=='marketing';$('customerView').hidden=view!=='customers';$('snapshotView').hidden=view!=='snapshots';
+  for(const [id,active]of [['marketingTab',view==='marketing'],['customersTab',view==='customers'],['snapshotsTab',view==='snapshots']]){
     $(id).classList.toggle('active',active);$(id).setAttribute('aria-pressed',String(active));
   }
   if(view==='customers')refresh();
+  document.dispatchEvent(new CustomEvent('dashboard-view',{detail:view}));
 }
-$('marketingTab').onclick=()=>switchView('marketing');$('customersTab').onclick=()=>switchView('customers');
+$('marketingTab').onclick=()=>switchView('marketing');$('customersTab').onclick=()=>switchView('customers');$('snapshotsTab').onclick=()=>switchView('snapshots');
 function render(){
   if(!snapshot)return;
   const d=new Date(),today=`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
@@ -28,19 +29,22 @@ function render(){
     return `<tr><td><strong>${escape(c.company_name)}</strong><small>${escape([c.city,c.state].filter(Boolean).join(', ')||'Location unconfirmed')}</small></td><td><span class="pill">${escape(c.stage||'Prospect')}</span><small>${escape(c.verification_status)}</small></td><td>${escape(c.potential_cnc_work||'Discovery needed')}</td><td>${escape(c.owner||'Unassigned')}<small>${escape(task?.task||c.next_action||'Confirm buyer and CNC requirement')}</small></td><td class="${due&&due<today?'overdue':''}">${escape(due||'Not scheduled')}</td></tr>`;
   }).join('');
   $('customerEmpty').hidden=companies.length>0;
-  $('customerStatus').textContent=`${$('customerScope').value==='training'?'TRAINING ONLY · fictional sales and customer outcomes.':'Real activity · simulated accounts and transactions excluded. Prospects remain unverified unless recorded otherwise.'} All-time results; independent of marketing filters. Read ${new Date(snapshot.readAt).toLocaleTimeString()}.`;
+  $('customerStatus').textContent=`${$('customerScope').value==='training'?'TRAINING ONLY · fictional sales and customer outcomes.':'Real activity · simulated accounts and transactions excluded. Prospects remain unverified unless recorded otherwise.'} All-time results; independent of marketing filters. Auto-refresh: 5 seconds. Last successful read ${new Date(snapshot.readAt).toLocaleTimeString()}.${lastError?' STALE: '+lastError:''}`;
 }
 async function refresh(){
   if(loading)return;loading=true;
   try{
-    const response=await fetch('/api/customers');const data=await response.json();if(!response.ok)throw Error(data.error);
-    snapshot=data;
+    const response=await fetch('/api/customers',{signal:AbortSignal.timeout(8000)});const data=await response.json();if(!response.ok)throw Error(data.error);
+    snapshot=data;lastError='';$('customerStatus').classList.remove('stale');
     const selected=$('customerStage').value;
     $('customerStage').innerHTML='<option value="">All stages</option>'+[...new Set(snapshot.companies.map(c=>c.stage||'Prospect'))].sort().map(s=>`<option>${escape(s)}</option>`).join('');
     $('customerStage').value=selected;render();
-  }catch(e){$('customerStatus').textContent=e.message+' Previously loaded results, if shown, are stale.';}
+  }catch(e){lastError=e.message;$('customerStatus').textContent=e.message+' Previously loaded results, if shown, are STALE.';$('customerStatus').classList.add('stale');}
   finally{loading=false;}
 }
 for(const id of ['customerScope','customerStage','customerSearch'])$(id).addEventListener('input',render);
 $('customerRefresh').onclick=refresh;
-setInterval(()=>{if(view==='customers'&&!document.hidden)refresh();},15000);
+setInterval(()=>{if(view==='customers'&&!document.hidden)refresh();},5000);
+
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&view==='customers')refresh();});
+window.addEventListener('focus',()=>{if(view==='customers')refresh();});

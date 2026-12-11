@@ -3,6 +3,9 @@ import assert from 'node:assert/strict';
 import {mkdtempSync,rmSync,copyFileSync,readFileSync} from 'node:fs';
 import {DatabaseSync} from 'node:sqlite';
 import {customerSnapshot} from './customers.mjs';
+import {createHash} from 'node:crypto';
+import {saveWorkbookSnapshot} from './save-workbook-snapshot.mjs';
+import {workbookSnapshots} from './snapshots.mjs';
 import {tmpdir} from 'node:os';
 import {join} from 'node:path';
 import {createApp} from './server.mjs';
@@ -93,4 +96,46 @@ test('customer API reads fresh database changes without altering the shared sour
 test('missing customer database returns an actionable error',async()=>{
   const server=createApp({dbPath:':memory:',customerPath:join(tmpdir(),'does-not-exist-saif','missing.sqlite')});const base=await listen(server);
   try{const res=await fetch(base+'/api/customers');assert.equal(res.status,503);assert.match((await res.json()).error,/unavailable/);}finally{await close(server);}
+});
+
+test('saved workbook summary preserves provenance, uncached formulas and frozen values',()=>{
+  const folder=new URL('workbook-snapshots/',import.meta.url);
+  const result=workbookSnapshots(folder,new URL('../../customer-management/saif_customer_management.xlsx',import.meta.url));
+  assert.ok(result.snapshots.length>0);
+  const saved=result.snapshots[0];
+  assert.equal(createHash('sha256').update(readFileSync(new URL(saved.source.workbookFile,folder))).digest('hex'),saved.source.sha256);
+  const formulas=saved.sheets.flatMap(s=>s.rows.flat()).filter(c=>c.formula);
+  assert.ok(formulas.length>0);assert.ok(formulas.every(c=>c.value!==null||c.status==='uncalculated'));
+  assert.equal(saved.summaries.real.orders,0);assert.equal(saved.summaries.training.booked.USD,6250);
+});
+
+test('archive API discovers captures, compares changed source and restricts downloads',async()=>{
+  const folder=mkdtempSync(join(tmpdir(),'saif-archive-'));const source=join(folder,'source.xlsx');
+  const {writeFileSync}=await import('node:fs');writeFileSync(source,'original');
+  const id='2026-12-10T00-00-00-000Z-12345678';
+  const saved={id,capturedAt:'2026-12-10T00:00:00Z',source:{sha256:createHash('sha256').update('original').digest('hex')}};
+  writeFileSync(join(folder,id+'.json'),JSON.stringify(saved));
+  const server=createApp({dbPath:':memory:',snapshotDirectory:folder,workbookPath:source});const base=await listen(server);
+  try{
+    const first=await(await fetch(base+'/api/workbook-snapshots')).json();assert.equal(first.currentHash,saved.source.sha256);
+    writeFileSync(source,'new saved workbook');
+    const second=await(await fetch(base+'/api/workbook-snapshots')).json();assert.notEqual(second.currentHash,saved.source.sha256);assert.deepEqual(second.snapshots,first.snapshots);
+    const nextId='2026-12-11T00-00-00-000Z-12345678';writeFileSync(join(folder,nextId+'.json'),JSON.stringify({...saved,id:nextId}));
+    assert.equal((await(await fetch(base+'/api/workbook-snapshots')).json()).snapshots.length,2);
+    assert.equal((await fetch(base+'/workbook-snapshots/'+id+'.json')).status,200);
+    assert.equal((await fetch(base+'/workbook-snapshots/source.xlsx')).status,404);
+    assert.equal((await fetch(base+'/workbook-snapshots/2026-01-01T00-00-00-000Z-12345678.xlsx')).status,404);
+  }finally{await close(server);rmSync(folder,{recursive:true,force:true});}
+});
+
+test('new captures are immutable and preserve the original workbook bytes',{skip:!process.env.SAIF_PYTHON},async()=>{
+  const folder=mkdtempSync(join(tmpdir(),'saif-capture-'));const sourcePath=new URL('../../customer-management/saif_customer_management.xlsx',import.meta.url);const original=readFileSync(sourcePath);
+  try{
+    const options={sourcePath,directory:folder,now:new Date('2026-12-10T12:00:00Z')};
+    const saved=await saveWorkbookSnapshot(options);
+    assert.deepEqual(readFileSync(join(folder,saved.source.workbookFile)),original);
+    await assert.rejects(saveWorkbookSnapshot(options),/EEXIST/);
+    assert.deepEqual(readFileSync(sourcePath),original);
+    assert.equal(saved.summaries.training.orders,1);
+  }finally{rmSync(folder,{recursive:true,force:true});}
 });

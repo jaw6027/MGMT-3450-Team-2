@@ -3,9 +3,9 @@ const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const money=n=>n==null?'—':new Intl.NumberFormat('en-US',{style:'currency',currency:'USD',maximumFractionDigits:2}).format(n);
 const number=n=>n==null?'—':new Intl.NumberFormat('en-US',{maximumFractionDigits:0}).format(n);
-let records=[],editing=null,visible=[];
-async function api(path,method='GET',data){const res=await fetch(path,{method,headers:{'Content-Type':'application/json'},...(data?{body:JSON.stringify(data)}:{})});const result=await res.json();if(!res.ok)throw Error(result.error||'Unable to save.');return result;}
-async function refresh(){try{records=await api('/api/records');$('updated').textContent=`Updated ${new Date().toLocaleTimeString([], {hour:'2-digit',minute:'2-digit',second:'2-digit'})}`;$('error').hidden=true;render();}catch(e){$('error').textContent=e.message+' Check that the dashboard server is running.';$('error').hidden=false;}}
+let records=[],editing=null,visible=[],refreshRunning=false,refreshQueued=false;
+async function api(path,method='GET',data){const res=await fetch(path,{method,headers:{'Content-Type':'application/json'},signal:AbortSignal.timeout(8000),...(data?{body:JSON.stringify(data)}:{})});const result=await res.json();if(!res.ok)throw Error(result.error||'Unable to save.');return result;}
+async function refresh(){if(refreshRunning){refreshQueued=true;return;}refreshRunning=true;try{const latest=await api('/api/records');records=latest;$('updated').textContent=`Updated ${new Date().toLocaleTimeString([], {hour:'2-digit',minute:'2-digit',second:'2-digit'})}`;$('error').hidden=true;render();}catch(e){$('updated').textContent='STALE · last refresh failed';$('error').textContent=e.message+' Check that the dashboard server is running. Displayed results may be stale.';$('error').hidden=false;}finally{refreshRunning=false;if(refreshQueued){refreshQueued=false;refresh();}}}
 function render(){
   const query=$('search').value.trim().toLowerCase();
   visible=records.filter(r=>(!$('from').value||r.date>=$('from').value)&&(!$('through').value||r.date<=$('through').value)&&(!$('channel').value||r.channel===$('channel').value)&&(!query||`${r.campaign} ${r.creative} ${r.segment||''} ${r.objective||''}`.toLowerCase().includes(query))).sort((a,b)=>b.date.localeCompare(a.date));
@@ -46,5 +46,10 @@ $('clear').onclick=()=>{for(const id of ['from','through','channel','search'])$(
 $('recordForm').onsubmit=async e=>{e.preventDefault();$('save').disabled=true;try{const data=Object.fromEntries(new FormData(e.target));if(editing)data.revision=editing.revision;await api('/api/records'+(editing?'/'+editing.id:''),editing?'PUT':'POST',data);$('editor').close();await refresh();}catch(error){$('formError').textContent=error.message;$('formError').hidden=false;}finally{$('save').disabled=false;}};
 $('remove').onclick=async()=>{if(!confirm('Delete this campaign record? This removes its results from the totals.'))return;$('remove').disabled=true;try{await api('/api/records/'+editing.id,'DELETE',{revision:editing.revision});$('editor').close();await refresh();}catch(e){$('formError').textContent=e.message;$('formError').hidden=false;}finally{$('remove').disabled=false;}};
 $('export').onclick=()=>{const url=URL.createObjectURL(new Blob([toCSV(visible)],{type:'text/csv;charset=utf-8'}));const a=document.createElement('a');a.href=url;a.download='saif-marketing-results.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);};
-const events=new EventSource('/api/events');events.onopen=()=>{$('connection').textContent='Live updates connected';$('connection').classList.add('live');refresh();};events.onmessage=refresh;events.onerror=()=>{$('connection').textContent='Reconnecting…';$('connection').classList.remove('live');};
+const events=new EventSource('/api/events');events.onopen=()=>{$('connection').textContent='Campaign updates connected';$('connection').classList.add('live');refresh();};events.onmessage=refresh;events.onerror=()=>{$('connection').textContent='Reconnecting…';$('connection').classList.remove('live');};
 await refresh();
+
+// Poll as a fallback for missed events and edits made outside this API.
+setInterval(()=>{if(!document.hidden)refresh();},5000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)refresh();});
+window.addEventListener('focus',refresh);

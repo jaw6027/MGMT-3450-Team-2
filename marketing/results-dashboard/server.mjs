@@ -6,8 +6,9 @@ import {join, dirname, resolve} from 'node:path';
 import {randomUUID} from 'node:crypto';
 import {validate} from './model.mjs';
 import {customerSnapshot} from './customers.mjs';
+import {workbookSnapshots} from './snapshots.mjs';
 
-export function createApp({dbPath=join(dirname(fileURLToPath(import.meta.url)),'data','results.sqlite'),customerPath=fileURLToPath(new URL('../../customer-management/saif_customer_management.sqlite',import.meta.url))}={}) {
+export function createApp({dbPath=join(dirname(fileURLToPath(import.meta.url)),'data','results.sqlite'),customerPath=fileURLToPath(new URL('../../customer-management/saif_customer_management.sqlite',import.meta.url)),workbookPath=fileURLToPath(new URL('../../customer-management/saif_customer_management.xlsx',import.meta.url)),snapshotDirectory=fileURLToPath(new URL('workbook-snapshots/',import.meta.url))}={}) {
   if(dbPath!==':memory:') mkdirSync(dirname(dbPath),{recursive:true});
   const db=new DatabaseSync(dbPath);
   db.exec('PRAGMA journal_mode=WAL; CREATE TABLE IF NOT EXISTS records (id TEXT PRIMARY KEY, revision INTEGER NOT NULL, data TEXT NOT NULL)');
@@ -23,6 +24,15 @@ export function createApp({dbPath=join(dirname(fileURLToPath(import.meta.url)),'
         res.writeHead(200,{'Content-Type':'text/event-stream','Cache-Control':'no-cache','Connection':'keep-alive'});res.write(': connected\n\n'); clients.add(res);req.on('close',()=>clients.delete(res));return;
       }
       if(url.pathname==='/api/records' && req.method==='GET') return send(200,list());
+      if(url.pathname==='/api/workbook-snapshots' && req.method==='GET') {
+        try{return send(200,workbookSnapshots(snapshotDirectory,workbookPath));}
+        catch{return send(503,{error:'Workbook snapshots unavailable. Run the snapshot capture command.'});}
+      }
+      const download=url.pathname.match(/^\/workbook-snapshots\/([\dTZ.-]+-[a-f0-9]{8}\.(?:xlsx|json))$/);
+      if(download && req.method==='GET'){
+        let bytes;try{bytes=readFileSync(join(snapshotDirectory,download[1]));}catch{return send(404,{error:'Snapshot not found.'});}
+        res.writeHead(200,{'Content-Type':download[1].endsWith('.xlsx')?'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet':'application/json','Content-Disposition':`attachment; filename="${download[1]}"`,'X-Content-Type-Options':'nosniff'});return res.end(bytes);
+      }
       if(url.pathname==='/api/customers' && req.method==='GET') {
         try {return send(200,customerSnapshot(customerPath));}
         catch {return send(503,{error:'Customer database unavailable. Check the customer-management SQLite file, then refresh.'});}
@@ -43,7 +53,7 @@ export function createApp({dbPath=join(dirname(fileURLToPath(import.meta.url)),'
         const data=validate(input);const revision=existing.revision+1;
         db.prepare('UPDATE records SET data=?, revision=? WHERE id=?').run(JSON.stringify(data),revision,id);notify();return send(200,{...data,id,revision});
       }
-      const files={'/':'index.html','/app.js':'app.js','/style.css':'style.css','/model.mjs':'model.mjs','/customers.js':'customers.js'};
+      const files={'/':'index.html','/app.js':'app.js','/style.css':'style.css','/model.mjs':'model.mjs','/customers.js':'customers.js','/snapshots.js':'snapshots.js'};
       if(req.method!=='GET' || !files[url.pathname]) return send(404,{error:'Not found.'});
       const name=files[url.pathname];res.writeHead(200,{'Content-Type':name.endsWith('html')?'text/html; charset=utf-8':name.endsWith('css')?'text/css':'text/javascript','Cache-Control':'no-cache','X-Content-Type-Options':'nosniff'});
       res.end(readFileSync(new URL(name,import.meta.url)));
